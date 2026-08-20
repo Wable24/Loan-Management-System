@@ -1,0 +1,10 @@
+package com.user.service;
+
+import com.user.dto.request.CreatePermissionRequest;
+import com.user.dto.response.PermissionResponse;
+
+public interface PermissionService {
+
+	PermissionResponse addPermission(CreatePermissionRequest request);
+
+}

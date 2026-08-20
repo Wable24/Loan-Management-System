@@ -1,0 +1,146 @@
+package com.user.service.impl;
+
+import javax.transaction.Transactional;
+import javax.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.user.dto.request.CreateBranchRequest;
+import com.user.dto.request.UpdateBranchRequest;
+import com.user.dto.response.ApiResponse;
+import com.user.dto.response.BranchResponse;
+import com.user.entity.Branch;
+import com.user.exception.DuplicateResourceException;
+import com.user.exception.ResourceNotFoundException;
+import com.user.mapper.BranchMapper;
+import com.user.repo.BranchRepository;
+import com.user.service.BranchService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@RequiredArgsConstructor
+@Transactional
+@Service
+public class BranchServiceImpl implements BranchService {
+
+	@Autowired
+	private final BranchRepository branchRepository;
+	@Autowired
+	private BranchMapper branchMapper;
+	
+	@Override
+	public BranchResponse createBranch(@Valid CreateBranchRequest request) {
+		
+		log.info("Creating new Branch with branch cofe {}:",request.getBranchCode());
+	
+		if(branchRepository.existsByBranchCode(request.getBranchCode()))
+		{
+			throw new DuplicateResourceException("Branch code already Exists {}");
+		}
+		
+		if(branchRepository.existsByIfscCode(request.getIfscCode()))
+		{
+			throw new DuplicateResourceException("IFSC Code already Exists");
+		}
+		
+		if(branchRepository.existsByEmail(request.getEmail()))
+		{
+			throw new DuplicateResourceException("Email Already Exists");
+		}
+		
+		if(branchRepository.existsByPhoneNumber(request.getPhoneNumber()))
+		{
+			throw new ResourceNotFoundException("The Resource Already Exists");
+		}
+		
+		 Branch branch = branchMapper.toEntity(request);
+		 
+		 branch.setActive(true);
+		 
+		  branch = branchRepository.save(branch);
+		  
+		  log.info("Created Resource Sucessfully");
+		  
+		return branchMapper.toResponse(branch);
+	}
+
+	@Override
+	@Transactional
+	public BranchResponse getBranchById(long id) {
+		
+		
+		log.info("Fetching Branch by id", id);
+		
+		Branch branch = branchRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Branch not found by ID"));
+		return branchMapper.toResponse(branch);
+	}
+
+	@Override
+	public BranchResponse getAllBranches() {
+		
+		return null;
+	}
+
+	@Override
+	public ApiResponse activateBranch(Long id) {
+		
+		return null;
+	}
+
+	@Override
+	public ApiResponse deactivateBranch(long id) {
+		
+		return null;
+	}
+
+	@Override
+	public ApiResponse deleteBranch(long id) {
+		
+		return null;
+	}
+
+	@Override
+	public BranchResponse updateBranch(long id, @Valid UpdateBranchRequest request) {
+		
+		log.info("Updating the Branch:");
+		
+		if(branchRepository.existsById(id))
+		{
+			throw new ResourceNotFoundException("Branch not available");
+		}
+		
+		if(branchRepository.existsByBranchCode(request.getBranchName()))
+		{
+			throw new DuplicateResourceException("Branch Already Exists");
+		}
+		
+		if(branchRepository.existsByIfscCode(request.getIfscCode()))
+		{
+			throw new DuplicateResourceException("IFSC Code Already Exists");
+		}
+		
+		if(branchRepository.existsByEmail(request.getEmail()))
+		{
+			throw new DuplicateResourceException("Email Already Exists");
+		}
+		
+		if(branchRepository.existsByEmail(request.getEmail()))
+		{
+			throw new ResourceNotFoundException("The Emaial is already available");
+		}
+		
+		Branch branch = branchMapper.toEntity(request);
+		
+		branch = branchRepository.save(branch);
+		
+		log.info("The Resources are Saved Sucessfully");
+		
+		return branchMapper.toResponse(branch);
+	}
+
+	
+
+}

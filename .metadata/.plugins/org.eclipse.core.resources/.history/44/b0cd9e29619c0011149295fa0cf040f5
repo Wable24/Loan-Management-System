@@ -1,0 +1,64 @@
+package com.user.service.impl;
+
+import java.util.List;
+
+import javax.transaction.Transactional;
+import javax.validation.Valid;
+
+import org.springframework.stereotype.Service;
+
+import com.user.dto.request.UserRegistrationRequest;
+import com.user.dto.response.ApiResponse;
+import com.user.dto.response.UserResponse;
+import com.user.service.UserService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+@Slf4j
+@Transactional
+@RequiredArgsConstructor
+public class UserServiceImpl implements UserService {@Override
+	public UserResponse createUser(@Valid UserRegistrationRequest user) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UserResponse getUserById(long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<UserResponse> getAllUsers() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public UserResponse updateUserDetails(long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ApiResponse activateUser(long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ApiResponse deactivateUser(long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ApiResponse deleteUsers(long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

@@ -1,0 +1,14 @@
+INDEX VERSION 1.4+C:\Users\Admin\OneDrive\Documents\Project\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+3101205151.index
+1498461393.index
+266230191.index
+3240152168.index
+2941487086.index
+4140823225.index
+27098435.index
+967412310.index
+3231373463.index
+3603274981.index
+3262674609.index
+2365800021.index
+981690136.index

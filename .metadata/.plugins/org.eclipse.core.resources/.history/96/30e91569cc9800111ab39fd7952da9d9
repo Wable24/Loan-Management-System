@@ -1,0 +1,14 @@
+package com.user.service;
+
+import javax.validation.Valid;
+
+import com.user.dto.request.CreateRoleRequest;
+import com.user.dto.response.RoleResponse;
+
+public interface RoleService {
+
+	RoleResponse createRole(@Valid CreateRoleRequest request);
+
+	Object getRoleById(Long id);
+
+}

@@ -1,0 +1,101 @@
+package com.user.service.impl;
+
+import java.util.List;
+
+import javax.transaction.Transactional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.user.dto.request.CreatePermissionRequest;
+import com.user.dto.response.ApiResponse;
+import com.user.dto.response.PermissionResponse;
+import com.user.entity.Permission;
+import com.user.exception.DuplicateResourceException;
+import com.user.mapper.PermissionMapper;
+import com.user.repo.PermissionRepository;
+import com.user.service.PermissionService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+@Transactional
+public class PermissionServiceImpl implements PermissionService {
+
+	@Autowired
+	private PermissionRepository permissionRepository;
+	@Autowired
+	private PermissionMapper permissionMapper;
+
+	@Override
+	public PermissionResponse addPermission(CreatePermissionRequest request) {
+
+		// check if permission name already exists
+		if (permissionRepository.existsByPermissionName(request.getPremissionName())) {
+			throw new DuplicateResourceException(
+					"PermissionName already exists, Please add any another permission name");
+		}
+
+		// Map request to entity
+		Permission permission = permissionMapper.toEntity(request);
+
+		// Permission set active True
+		permission.setActive(true);
+
+		// save Permission and take permission in return
+		permission = permissionRepository.save(permission);
+
+		// add log for successful
+		log.info("New Permission added Sucessfully");
+
+		// return the response
+		return permissionMapper.toResponse(permission);
+	}
+
+	@Override
+	public PermissionResponse getPermissionById(long id) {
+		
+		//add log
+		log.info("Get Permission by Id{}", id);
+		
+		//find Permission By id
+		Permission permission = permissionRepository.findById(id).orElseThrow(()) -> new DuplicateResourceException("Permission not found by ID");
+		
+		//return Permission response 
+		return permissionMapper.toResponse(permission);
+	}
+
+	@Override
+	public List<PermissionResponse> getAllPermission() {
+
+		return null;
+	}
+
+	@Override
+	public PermissionResponse updatePermission(long id) {
+
+		return null;
+	}
+
+	@Override
+	public ApiResponse activatePermission(long id) {
+
+		return null;
+	}
+
+	@Override
+	public ApiResponse deactivatePermission(long id) {
+
+		return null;
+	}
+
+	@Override
+	public ApiResponse deletePermission(long id) {
+
+		return null;
+	}
+
+}

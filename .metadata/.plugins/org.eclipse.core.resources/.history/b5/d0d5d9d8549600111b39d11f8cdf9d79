@@ -1,0 +1,12 @@
+package com.user.service;
+
+import javax.validation.Valid;
+
+import com.user.dto.request.CreateBranchRequest;
+import com.user.dto.response.BranchResponse;
+
+public interface BranchService {
+
+	BranchResponse createBranch(@Valid CreateBranchRequest request);
+
+}

@@ -1,0 +1,39 @@
+package com.user.controller;
+
+import javax.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.user.dto.request.CreateRoleRequest;
+import com.user.dto.response.RoleResponse;
+import com.user.mapper.RoleMapper;
+import com.user.service.RoleService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@RestController
+@RequiredArgsConstructor
+@Slf4j
+public class RoleController {
+
+	@Autowired
+	public RoleService roleService;
+	@Autowired
+	public RoleMapper roleMapper;
+	
+	@PostMapping
+	public ResponseEntity<RoleResponse> createRole(@Valid @RequestBody CreateRoleRequest request){
+		
+		log.info("REST Request: Create Role");
+		
+		RoleResponse response = roleService.createRole(request);
+		
+		return ResponseEntity.status(HttpStatus.CREATED).body(request);
+	}
+}

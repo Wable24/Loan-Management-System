@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aop-reference-model>
+<aop-project name="lms-User-Service"/>
+<aop-project name="lms-Commons"/>
+<aop-project name="lms-Payment-Service"/>
+<aop-project name="lms-api-Gateway"/>
+<aop-project name="lms-Notification-Service"/>
+<aop-project name="lms-Config-Server"/>
+<aop-project name="lms-loan-Service"/>
+<aop-project name="lms-Eureka-Server"/>
+</aop-reference-model>
